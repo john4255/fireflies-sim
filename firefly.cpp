@@ -5,11 +5,13 @@
 using namespace std;
 
 FireFly::FireFly() {
-    srand(time(0));
     int r = rand() % 100;
-    double f = ((double) r) / 1000.0;
-    thetaDot = 2.0 * 3.14 * f;
-    theta = 0.0;
+    double period = ((double) r);
+    thetaDot = 2.0 * 3.14 / period;
+
+    int r2 = rand() % 100;
+    double d = ((double) r2) / 100.0;
+    theta = d * 2.0 * 3.14;
 }
 
 void FireFly::update() {
@@ -20,7 +22,7 @@ void FireFly::update() {
     theta += thetaDot;
     if (theta > 2.0 * 3.14) {
         isOn = true;
-        theta = 0.0;
+        theta -= 2.0 * 3.14;
     }
 }
 

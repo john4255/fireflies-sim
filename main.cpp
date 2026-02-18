@@ -1,10 +1,17 @@
 #include <SDL.h>
 #include <iostream>
+#include <cstdlib>
+
 #include "firefly.h"
 
 using namespace std;
 
+const int N_ROWS = 34;
+const int N_COLS = 34;
+
 int main(int argc, char* args[]) {
+    srand(time(0));
+
     // Initialize SDL2
     if (SDL_Init(SDL_INIT_VIDEO) < 0) {
         std::cerr << "SDL could not initialize! SDL_Error: " << SDL_GetError() << std::endl;
@@ -16,8 +23,8 @@ int main(int argc, char* args[]) {
         "SDL2 Example Window",        // Window title
         SDL_WINDOWPOS_CENTERED,       // Initial x position
         SDL_WINDOWPOS_CENTERED,       // Initial y position
-        680,                          // Width, in pixels
-        680,                          // Height, in pixels
+        N_ROWS * 20,                          // Width, in pixels
+        N_COLS * 20,                          // Height, in pixels
         SDL_WINDOW_SHOWN              // Flags
     );
 
@@ -36,18 +43,7 @@ int main(int argc, char* args[]) {
         return 1;
     }
 
-    FireFly ff;
-
-    // Declare rect of square
-    SDL_Rect squareRect;
-
-    // Square dimensions: Half of the min(SCREEN_WIDTH, SCREEN_HEIGHT)
-    squareRect.w = 40;
-    squareRect.h = 30;
-
-    // Square position: In the middle of the screen
-    squareRect.x = 10;
-    squareRect.y = 10;
+    FireFly fireflies[N_ROWS][N_COLS];
 
     // Event loop
     bool quit = false;
@@ -68,31 +64,34 @@ int main(int argc, char* args[]) {
         }
 
         // Clear screen
-        SDL_SetRenderDrawColor(renderer, 0x00, 0x00, 0x00, 0x00); // White background
+        SDL_SetRenderDrawColor(renderer, 0x00, 0x00, 0x00, 0x00); // Black background
         SDL_RenderClear(renderer);
 
-        // // Initialize renderer color white for the background
-        // SDL_SetRenderDrawColor(renderer, 0xFF, 0xFF, 0xFF, 0xFF);
-
-        // // Clear screen
-        // SDL_RenderClear(renderer);
-
         // Set renderer color red to draw the square
-        
-        if (ff.checkIsOn()) {
-            // cout << "on" << endl;
-            SDL_SetRenderDrawColor(renderer, 0xFF, 0xFF, 0xFF, 0xFF);
-        } else {
-            // cout << "off" << endl;
-            // SDL_SetRenderDrawColor(renderer, 0x00, 0xFF, 0x00, 0xFF);
+        for (int i=0; i < N_ROWS; i++) {
+            for(int j=0; j < N_COLS; j++) {
+                // if (i != 9 && j != 6) {
+                //     continue;
+                // }
+                // FireFly ff = fireflies[i][j];
+                SDL_Rect squareRect;
+                squareRect.x = 20 * i + 5;
+                squareRect.y = 20 * j + 5;
+                squareRect.w = 10;
+                squareRect.h = 10;
+                
+                if (fireflies[i][j].checkIsOn()) {
+                    SDL_SetRenderDrawColor(renderer, 0xFF, 0xFF, 0xFF, 0xFF);
+                    SDL_RenderFillRect(renderer, &squareRect);
+                }
+                fireflies[i][j].update();
+            }
         }
-        ff.update();
-        SDL_RenderFillRect(renderer, &squareRect);
 
         // Update screen
         SDL_RenderPresent(renderer);
 
-        SDL_Delay(50);
+        SDL_Delay(10);
         // squareRect.x += 1;
     }
 
