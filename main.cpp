@@ -1,5 +1,8 @@
 #include <SDL.h>
 #include <iostream>
+#include "firefly.h"
+
+using namespace std;
 
 int main(int argc, char* args[]) {
     // Initialize SDL2
@@ -14,7 +17,7 @@ int main(int argc, char* args[]) {
         SDL_WINDOWPOS_CENTERED,       // Initial x position
         SDL_WINDOWPOS_CENTERED,       // Initial y position
         680,                          // Width, in pixels
-        480,                          // Height, in pixels
+        680,                          // Height, in pixels
         SDL_WINDOW_SHOWN              // Flags
     );
 
@@ -32,6 +35,8 @@ int main(int argc, char* args[]) {
         SDL_Quit();
         return 1;
     }
+
+    FireFly ff;
 
     // Declare rect of square
     SDL_Rect squareRect;
@@ -63,7 +68,7 @@ int main(int argc, char* args[]) {
         }
 
         // Clear screen
-        SDL_SetRenderDrawColor(renderer, 0xFF, 0xFF, 0xFF, 0xFF); // White background
+        SDL_SetRenderDrawColor(renderer, 0x00, 0x00, 0x00, 0x00); // White background
         SDL_RenderClear(renderer);
 
         // // Initialize renderer color white for the background
@@ -73,16 +78,22 @@ int main(int argc, char* args[]) {
         // SDL_RenderClear(renderer);
 
         // Set renderer color red to draw the square
-        SDL_SetRenderDrawColor(renderer, 0xFF, 0x00, 0x00, 0xFF);
-
-        // Draw filled square
+        
+        if (ff.checkIsOn()) {
+            // cout << "on" << endl;
+            SDL_SetRenderDrawColor(renderer, 0xFF, 0xFF, 0xFF, 0xFF);
+        } else {
+            // cout << "off" << endl;
+            // SDL_SetRenderDrawColor(renderer, 0x00, 0xFF, 0x00, 0xFF);
+        }
+        ff.update();
         SDL_RenderFillRect(renderer, &squareRect);
 
         // Update screen
         SDL_RenderPresent(renderer);
 
         SDL_Delay(50);
-        squareRect.x += 1;
+        // squareRect.x += 1;
     }
 
     // Clean up resources
