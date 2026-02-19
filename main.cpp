@@ -9,6 +9,16 @@ using namespace std;
 const int N_ROWS = 34;
 const int N_COLS = 34;
 
+int get_neighbor(int x){
+    int delta = 2 * (rand() % 2) - 1;
+    int y = x + delta;
+    if (y < 0) {
+        y += N_ROWS;
+    }
+    y = y % N_ROWS;
+    return y;
+}
+
 int main(int argc, char* args[]) {
     srand(time(0));
 
@@ -83,6 +93,11 @@ int main(int argc, char* args[]) {
                 if (fireflies[i][j].checkIsOn()) {
                     SDL_SetRenderDrawColor(renderer, 0xFF, 0xFF, 0xFF, 0xFF);
                     SDL_RenderFillRect(renderer, &squareRect);
+
+                    int x = get_neighbor(i);
+                    int y = get_neighbor(j);
+                    // Alert neighbor of flash
+                    fireflies[x][y].notify();
                 }
                 fireflies[i][j].update();
             }
@@ -91,7 +106,7 @@ int main(int argc, char* args[]) {
         // Update screen
         SDL_RenderPresent(renderer);
 
-        SDL_Delay(10);
+        SDL_Delay(50);
         // squareRect.x += 1;
     }
 
