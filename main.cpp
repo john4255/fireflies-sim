@@ -9,7 +9,7 @@ using namespace std;
 const int N_ROWS = 34;
 const int N_COLS = 34;
 
-int get_neighbor(int x){
+int getNeighbor(int x){
     int delta = 2 * (rand() % 2) - 1;
     int y = x + delta;
     if (y < 0) {
@@ -17,6 +17,24 @@ int get_neighbor(int x){
     }
     y = y % N_ROWS;
     return y;
+}
+
+int getRandNeighbor() {
+    int y = rand() % N_ROWS;
+    return y;
+}
+
+double variance(double values[], int n) {
+    double mean = 0.0;
+    for(int i=0; i<n; i++) {
+        mean += values[i] / n;
+    }
+    cout<<"mean="<<mean<<endl;
+    double v = 0.0;
+    for(int i=0; i<n; i++) {
+        v += (values[i] - mean) * (values[i] - mean) / n;
+    }
+    return v;
 }
 
 int main(int argc, char* args[]) {
@@ -30,7 +48,7 @@ int main(int argc, char* args[]) {
 
     // Create a window
     SDL_Window* window = SDL_CreateWindow(
-        "SDL2 Example Window",        // Window title
+        "Fireflies Simulation",        // Window title
         SDL_WINDOWPOS_CENTERED,       // Initial x position
         SDL_WINDOWPOS_CENTERED,       // Initial y position
         N_ROWS * 20,                          // Width, in pixels
@@ -78,12 +96,10 @@ int main(int argc, char* args[]) {
         SDL_RenderClear(renderer);
 
         // Set renderer color red to draw the square
+        
+        double thetaDots[N_ROWS * N_COLS];
         for (int i=0; i < N_ROWS; i++) {
             for(int j=0; j < N_COLS; j++) {
-                // if (i != 9 && j != 6) {
-                //     continue;
-                // }
-                // FireFly ff = fireflies[i][j];
                 SDL_Rect squareRect;
                 squareRect.x = 20 * i + 5;
                 squareRect.y = 20 * j + 5;
@@ -94,19 +110,31 @@ int main(int argc, char* args[]) {
                     SDL_SetRenderDrawColor(renderer, 0xFF, 0xFF, 0xFF, 0xFF);
                     SDL_RenderFillRect(renderer, &squareRect);
 
-                    int x = get_neighbor(i);
-                    int y = get_neighbor(j);
-                    // Alert neighbor of flash
-                    fireflies[x][y].notify();
+                    // int x = getNeighbor(i);
+                    // int y = getNeighbor(j);
+                    // // Alert neighbor of flash
+                    // fireflies[x][y].notify();
+
+                    for(int i=0; i<50; i++) {
+                        int x = getRandNeighbor();
+                        int y = getRandNeighbor();
+                        if(x == i && y == j) {
+                            continue;
+                        }
+                        fireflies[x][y].notify();
+                    }
                 }
                 fireflies[i][j].update();
+                thetaDots[i*N_COLS + j] = fireflies[i][j].getThetaDot();
             }
         }
+        double var = variance(thetaDots, N_ROWS*N_COLS);
+        cout << "var=" << var << endl;
 
         // Update screen
         SDL_RenderPresent(renderer);
 
-        SDL_Delay(50);
+        SDL_Delay(10);
         // squareRect.x += 1;
     }
 

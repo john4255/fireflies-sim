@@ -13,6 +13,7 @@ class FireFly {
         void update();
         bool checkIsOn();
         void notify();
+        double getThetaDot();
 };
 
 #endif
