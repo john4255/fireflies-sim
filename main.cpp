@@ -125,7 +125,7 @@ int main(int argc, char* args[]) {
                     SDL_RenderFillRect(renderer, &squareRect);
                 }
                 fireflies[i][j].update();
-                // thetaDots[i*N_COLS + j] = fireflies[i][j].getThetaDot();
+                thetaDots[i*N_COLS + j] = fireflies[i][j].getThetaDot();
             }
         }
 
