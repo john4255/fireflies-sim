@@ -123,6 +123,18 @@ int main(int argc, char* args[]) {
                 if (fireflies[i][j].checkIsOn()) {
                     SDL_SetRenderDrawColor(renderer, 0xFF, 0xFF, 0xFF, 0xFF);
                     SDL_RenderFillRect(renderer, &squareRect);
+
+                    int r = rand() % 2000;
+                    if(r == 0) {
+                        for(int k=0; k<200; k++) {
+                            int x = getRandNeighbor();
+                            int y = getRandNeighbor();
+                            if(x==i && y==j) {
+                                continue;
+                            }
+                            fireflies[x][y].notify(fireflies[i][j].getThetaDot());
+                        }
+                    }
                 }
                 fireflies[i][j].update();
                 thetaDots[i*N_COLS + j] = fireflies[i][j].getThetaDot();
@@ -135,7 +147,7 @@ int main(int argc, char* args[]) {
         // Update screen
         SDL_RenderPresent(renderer);
 
-        SDL_Delay(10);
+        SDL_Delay(5);
         // squareRect.x += 1;
     }
 

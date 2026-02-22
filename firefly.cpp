@@ -6,7 +6,7 @@
 using namespace std;
 
 const double PI = 3.1415926535;
-const double MEAN_T = 50; // 0.25s
+const double MEAN_T = 100; // 0.25s
 const double MEAN_OMEGA = 2.0 * PI / MEAN_T;
 const double A = 0.65 * MEAN_OMEGA;
 
@@ -21,8 +21,8 @@ FireFly::FireFly() {
     randd = ((double) randint) / 100.0;
     theta = randd * 2.0 * PI;
 
-    bigTheta = 0.0;
-    bigOmega = MEAN_OMEGA;
+    bigTheta = theta;
+    bigOmega = omega;
 }
 
 void FireFly::update() {
@@ -44,10 +44,10 @@ bool FireFly::checkIsOn() {
     return isOn;
 }
 
-// void FireFly::notify() {
-//     // thetaDot = omega - A * sin(theta);
-//     // bigTheta = 2*PI;
-// }
+void FireFly::notify(double newBigOmega) {
+    bigTheta = 0.0;
+    bigOmega = newBigOmega;
+}
 
 double FireFly::getThetaDot() {
     return thetaDot;
