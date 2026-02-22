@@ -129,8 +129,8 @@ int main(int argc, char* args[]) {
             }
         }
 
-        // printVariance(thetaDotsInit, N_ROWS*N_COLS, true);
-        // printVariance(thetaDots, N_ROWS*N_COLS, false);
+        printVariance(thetaDotsInit, N_ROWS*N_COLS, true);
+        printVariance(thetaDots, N_ROWS*N_COLS, false);
 
         // Update screen
         SDL_RenderPresent(renderer);

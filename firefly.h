@@ -5,6 +5,7 @@ class FireFly {
     private:
         double theta;
         double omega;
+        double thetaDot;
         double bigTheta;
         double bigOmega;
         bool isOn;
@@ -13,7 +14,7 @@ class FireFly {
         void update();
         bool checkIsOn();
         // void notify();
-        // double getThetaDot();
+        double getThetaDot();
 };
 
 #endif

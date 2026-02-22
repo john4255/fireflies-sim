@@ -13,8 +13,9 @@ const double A = 0.65 * MEAN_OMEGA;
 FireFly::FireFly() {
     int randint = rand() % 100;
     double randd = ((double) randint) / 100.0;
-    // omega = MEAN_OMEGA - 0.5 * A + randd * A;
-    omega = MEAN_OMEGA;
+    omega = MEAN_OMEGA - 0.5 * A + randd * A;
+    // omega = MEAN_OMEGA;
+    thetaDot = omega;
 
     randint = rand() % 100;
     randd = ((double) randint) / 100.0;
@@ -30,7 +31,7 @@ void FireFly::update() {
     }
     
     // Update state
-    double thetaDot = omega + A * sin(bigTheta - theta);
+    thetaDot = omega + A * sin(bigTheta - theta);
     theta += thetaDot;
     bigTheta += bigOmega;
     if (theta > 2.0 * PI) {
@@ -48,7 +49,6 @@ bool FireFly::checkIsOn() {
 //     // bigTheta = 2*PI;
 // }
 
-// double FireFly::getThetaDot() {
-//     // cout << thetaDot<<endl;
-//     return omega;
-// }
+double FireFly::getThetaDot() {
+    return thetaDot;
+}
