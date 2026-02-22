@@ -24,17 +24,25 @@ int getRandNeighbor() {
     return y;
 }
 
-double variance(double values[], int n) {
+void printVariance(double values[], int n, bool init) {
     double mean = 0.0;
     for(int i=0; i<n; i++) {
         mean += values[i] / n;
     }
-    cout<<"mean="<<mean<<endl;
-    double v = 0.0;
-    for(int i=0; i<n; i++) {
-        v += (values[i] - mean) * (values[i] - mean) / n;
+    if (init) {
+        cout<<"mean0="<<mean<<endl;
+    } else {
+        cout<<"mean="<<mean<<endl;
     }
-    return v;
+    double var = 0.0;
+    for(int i=0; i<n; i++) {
+        var += (values[i] - mean) * (values[i] - mean) / n;
+    }
+    if (init) {
+        cout << "var0=" << var << endl;
+    } else {
+        cout << "var=" << var << endl;
+    }
 }
 
 int main(int argc, char* args[]) {
@@ -72,6 +80,12 @@ int main(int argc, char* args[]) {
     }
 
     FireFly fireflies[N_ROWS][N_COLS];
+    double thetaDotsInit[N_ROWS * N_COLS];
+    for (int i=0; i < N_ROWS; i++) {
+        for(int j=0; j < N_COLS; j++) {
+            thetaDotsInit[i*N_COLS + j] = fireflies[i][j].getThetaDot();
+        }
+    }
 
     // Event loop
     bool quit = false;
@@ -109,27 +123,14 @@ int main(int argc, char* args[]) {
                 if (fireflies[i][j].checkIsOn()) {
                     SDL_SetRenderDrawColor(renderer, 0xFF, 0xFF, 0xFF, 0xFF);
                     SDL_RenderFillRect(renderer, &squareRect);
-
-                    // int x = getNeighbor(i);
-                    // int y = getNeighbor(j);
-                    // // Alert neighbor of flash
-                    // fireflies[x][y].notify();
-
-                    for(int i=0; i<50; i++) {
-                        int x = getRandNeighbor();
-                        int y = getRandNeighbor();
-                        if(x == i && y == j) {
-                            continue;
-                        }
-                        fireflies[x][y].notify();
-                    }
                 }
                 fireflies[i][j].update();
-                thetaDots[i*N_COLS + j] = fireflies[i][j].getThetaDot();
+                // thetaDots[i*N_COLS + j] = fireflies[i][j].getThetaDot();
             }
         }
-        double var = variance(thetaDots, N_ROWS*N_COLS);
-        cout << "var=" << var << endl;
+
+        // printVariance(thetaDotsInit, N_ROWS*N_COLS, true);
+        // printVariance(thetaDots, N_ROWS*N_COLS, false);
 
         // Update screen
         SDL_RenderPresent(renderer);

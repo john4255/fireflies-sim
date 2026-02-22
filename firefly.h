@@ -4,16 +4,16 @@
 class FireFly {
     private:
         double theta;
-        double thetaDot;
         double omega;
         double bigTheta;
+        double bigOmega;
         bool isOn;
     public:
         FireFly();
         void update();
         bool checkIsOn();
-        void notify();
-        double getThetaDot();
+        // void notify();
+        // double getThetaDot();
 };
 
 #endif
