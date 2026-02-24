@@ -19,9 +19,12 @@ int getNeighbor(int x){
     return y;
 }
 
-int getRandNeighbor() {
-    int y = rand() % N_ROWS;
-    return y;
+int getSafeNeighbor(int x) {
+    x = x % N_ROWS;
+    if (x < 0) {
+        x += N_ROWS;
+    }
+    return x;
 }
 
 void printVariance(double values[], int n, bool init) {
@@ -124,15 +127,15 @@ int main(int argc, char* args[]) {
                     SDL_SetRenderDrawColor(renderer, 0xFF, 0xFF, 0xFF, 0xFF);
                     SDL_RenderFillRect(renderer, &squareRect);
 
-                    int r = rand() % 2000;
+                    int r = rand() % 5000;
                     if(r == 0) {
-                        for(int k=0; k<200; k++) {
-                            int x = getRandNeighbor();
-                            int y = getRandNeighbor();
-                            if(x==i && y==j) {
-                                continue;
+                        for(int x = -10; x < 11; x++) {
+                            for(int y=-10; y < 11; y++) {
+                                if (x == i && y == j) {
+                                    continue;
+                                }
+                                fireflies[getSafeNeighbor(i+x)][getSafeNeighbor(j+y)].notify(fireflies[i][j].getThetaDot());
                             }
-                            fireflies[x][y].notify(fireflies[i][j].getThetaDot());
                         }
                     }
                 }
