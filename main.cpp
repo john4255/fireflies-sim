@@ -9,16 +9,6 @@ using namespace std;
 const int N_ROWS = 34;
 const int N_COLS = 34;
 
-int getNeighbor(int x){
-    int delta = 2 * (rand() % 2) - 1;
-    int y = x + delta;
-    if (y < 0) {
-        y += N_ROWS;
-    }
-    y = y % N_ROWS;
-    return y;
-}
-
 int getSafeNeighbor(int x) {
     x = x % N_ROWS;
     if (x < 0) {
@@ -131,7 +121,7 @@ int main(int argc, char* args[]) {
                     if(r == 0) {
                         for(int x = -10; x < 11; x++) {
                             for(int y=-10; y < 11; y++) {
-                                if (x == i && y == j) {
+                                if (x == 0 && y == 0) {
                                     continue;
                                 }
                                 fireflies[getSafeNeighbor(i+x)][getSafeNeighbor(j+y)].notify(fireflies[i][j].getThetaDot());
@@ -151,7 +141,6 @@ int main(int argc, char* args[]) {
         SDL_RenderPresent(renderer);
 
         SDL_Delay(5);
-        // squareRect.x += 1;
     }
 
     // Clean up resources
